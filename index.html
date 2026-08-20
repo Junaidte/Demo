@@ -353,10 +353,10 @@
 
 <div class="music-player">
     <button id="musicBtn" type="button">
-        <i class="fa-solid fa-play"></i>
+        <i class="fa-solid fa-pause"></i>
     </button>
 
-    <audio id="song" preload="auto">
+    <audio id="song" loop>
         <source src="./song.mp3" type="audio/mpeg">
     </audio>
 </div>
@@ -365,7 +365,15 @@
 const musicBtn = document.getElementById("musicBtn");
 const song = document.getElementById("song");
 
-musicBtn.addEventListener("click", function() {
+document.addEventListener("click", function startMusic() {
+    song.play();
+    musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    document.removeEventListener("click", startMusic);
+}, { once: true });
+
+musicBtn.addEventListener("click", function(e) {
+    e.stopPropagation();
+
     if (song.paused) {
         song.play();
         musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
@@ -373,10 +381,6 @@ musicBtn.addEventListener("click", function() {
         song.pause();
         musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
     }
-});
-
-song.addEventListener("ended", function() {
-    musicBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
 });
 </script>
 
